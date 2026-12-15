@@ -1,0 +1,4 @@
+module PickupCore {
+    header "pickup_core.h"
+    export *
+}

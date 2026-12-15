@@ -1,0 +1,579 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01FA0E23352BEAF8DFA92A9D /* BrandAsset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F303B5D48C0FEC7A81FE07A /* BrandAsset.swift */; };
+		0B529889CF14EF5488ED2830 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FB9624BB5C1DC17BC4AEE22 /* AppSettings.swift */; };
+		119C922A278A1F425440BEA1 /* PickupCore.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 482452798E20D0C046ED0838 /* PickupCore.xcframework */; };
+		161DF009BBEA0C19448AEE27 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 69591357DB031C55C646D54A /* Assets.xcassets */; };
+		29B7B4F042F11C19B2BF1130 /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B916B9BCC624323DA884381 /* StatsView.swift */; };
+		30D6A90205F56ACAF76A1B83 /* AppearanceSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 418899DEC1D07645C66F5FF7 /* AppearanceSettingsView.swift */; };
+		3E28FF2640325153F6B8E3D9 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = C02C940790647B38FF438E6A /* DesignSystem.swift */; };
+		43C54AC1D357522991C05CF1 /* BrandAsset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F303B5D48C0FEC7A81FE07A /* BrandAsset.swift */; };
+		47BA0E24ABDC15E292AD1E2A /* PickupModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D88AB23F00CE1A609540AA6E /* PickupModel.swift */; };
+		4EC414A8365D62408E8806C7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 69591357DB031C55C646D54A /* Assets.xcassets */; };
+		4F75B0F0E8947715248A3F61 /* PickupCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6F971354489B82B6D43DE1C /* PickupCardView.swift */; };
+		53EAAFD52126D6C66856C247 /* IslandExpandedContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A271092D5FB53D6D53B4148 /* IslandExpandedContent.swift */; };
+		550CAF136EAD7701A1C002DE /* IslandExpandedContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A271092D5FB53D6D53B4148 /* IslandExpandedContent.swift */; };
+		5DB0EF9AAF18C29535D371A0 /* PickupLiveActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C99D9E15984CB25E689B52B /* PickupLiveActivityWidget.swift */; };
+		63DFFF192C9766AB45541DB4 /* AddPickupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4ED39D53B06E62AF8CFD16B /* AddPickupView.swift */; };
+		73159296F39DF91BDD14CDFE /* PickupPinApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F688383CA25A6F27BA1F3DBB /* PickupPinApp.swift */; };
+		79FE5A7D9FCF3B5FB567824B /* PickupStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBCE55EFAFE58C59FAC3000D /* PickupStore.swift */; };
+		81B283407BA78D68215D5D44 /* PickupCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6F971354489B82B6D43DE1C /* PickupCardView.swift */; };
+		8F76ED4A0DC4C61C35BAC1DB /* AllCodesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 135875F886C4B4E4D867454A /* AllCodesView.swift */; };
+		986608C2B2A102A68CAC24DC /* PickupPinWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 20EE3C30FE14E8F432E5FB63 /* PickupPinWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		9877D4E4C8C6EF39B07F2254 /* PickupActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0286DA8B3369D2678E6DC47 /* PickupActivity.swift */; };
+		9E7A0A0096FB5D8DD72E71F3 /* LiveActivitySettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32F1D7C6ED0F10D9C3CB2FE1 /* LiveActivitySettingsView.swift */; };
+		B8C91A15E54580EF9854589E /* PickupStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E5EC0BBA3B68601FB2CE125 /* PickupStyle.swift */; };
+		BBB16A4A165526212B162640 /* PickupActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C8DC2A6F0C2F960C96367A0 /* PickupActivityAttributes.swift */; };
+		C11BB52BFBE076D67E8B633C /* MarkTakenIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4F3351E69932464EBFAA39D /* MarkTakenIntent.swift */; };
+		C1F26FEAA9849C480F165660 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8957B42CA7308BC12BC83ED4 /* RootView.swift */; };
+		D48A27B46D3E39844B8EE9C5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 949C85D1984D23C1DFC9AB33 /* Assets.xcassets */; };
+		E1FE0338CD85EDE2C795596D /* MarkTakenIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4F3351E69932464EBFAA39D /* MarkTakenIntent.swift */; };
+		E9B802FABB73624C819B0F3C /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6202895522D3FA79DDFB0CBB /* HomeView.swift */; };
+		EA0B0046A682A6339FFAECFC /* PickupActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C8DC2A6F0C2F960C96367A0 /* PickupActivityAttributes.swift */; };
+		F13825D4E7C159194F25021A /* PickupDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39AFDF7AA7502F3332FCAE59 /* PickupDetailView.swift */; };
+		F784331E5E06C3A4F54EEB4F /* PinPickupCodeIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C177154019E2B1FD5972397 /* PinPickupCodeIntent.swift */; };
+		FD628DB79D5A8EBA32DC552E /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E82948F1BD82FBFFFDA118B /* SettingsView.swift */; };
+		FEEE49BA8987665932E45192 /* PickupStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E5EC0BBA3B68601FB2CE125 /* PickupStyle.swift */; };
+		FFD1AF3A14AFC5BF63731EC7 /* ShortcutSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A87E381F924767FFA706F26B /* ShortcutSetupView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		35E47ABC22BBD2FE67B5B6B5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 25E06B8EF44897E15C199020 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 46B31366AADB7B23FD0D5BA5;
+			remoteInfo = PickupPinWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		4429A8D4A8EFE63F56F65A2F /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				986608C2B2A102A68CAC24DC /* PickupPinWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0F303B5D48C0FEC7A81FE07A /* BrandAsset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandAsset.swift; sourceTree = "<group>"; };
+		135875F886C4B4E4D867454A /* AllCodesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AllCodesView.swift; sourceTree = "<group>"; };
+		1C99D9E15984CB25E689B52B /* PickupLiveActivityWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupLiveActivityWidget.swift; sourceTree = "<group>"; };
+		1FB9624BB5C1DC17BC4AEE22 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		20EE3C30FE14E8F432E5FB63 /* PickupPinWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PickupPinWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		2B916B9BCC624323DA884381 /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
+		2C177154019E2B1FD5972397 /* PinPickupCodeIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinPickupCodeIntent.swift; sourceTree = "<group>"; };
+		2C8DC2A6F0C2F960C96367A0 /* PickupActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupActivityAttributes.swift; sourceTree = "<group>"; };
+		32F1D7C6ED0F10D9C3CB2FE1 /* LiveActivitySettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivitySettingsView.swift; sourceTree = "<group>"; };
+		39AFDF7AA7502F3332FCAE59 /* PickupDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupDetailView.swift; sourceTree = "<group>"; };
+		418899DEC1D07645C66F5FF7 /* AppearanceSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceSettingsView.swift; sourceTree = "<group>"; };
+		482452798E20D0C046ED0838 /* PickupCore.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = PickupCore.xcframework; path = Frameworks/PickupCore.xcframework; sourceTree = "<group>"; };
+		4E82948F1BD82FBFFFDA118B /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		6202895522D3FA79DDFB0CBB /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		69591357DB031C55C646D54A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		7A271092D5FB53D6D53B4148 /* IslandExpandedContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IslandExpandedContent.swift; sourceTree = "<group>"; };
+		7E5EC0BBA3B68601FB2CE125 /* PickupStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupStyle.swift; sourceTree = "<group>"; };
+		8957B42CA7308BC12BC83ED4 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		949C85D1984D23C1DFC9AB33 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A87E381F924767FFA706F26B /* ShortcutSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutSetupView.swift; sourceTree = "<group>"; };
+		B4ED39D53B06E62AF8CFD16B /* AddPickupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddPickupView.swift; sourceTree = "<group>"; };
+		B4F3351E69932464EBFAA39D /* MarkTakenIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkTakenIntent.swift; sourceTree = "<group>"; };
+		C02C940790647B38FF438E6A /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
+		D88AB23F00CE1A609540AA6E /* PickupModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupModel.swift; sourceTree = "<group>"; };
+		D909177602600085A1132D61 /* PickupPin.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PickupPin.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E6F971354489B82B6D43DE1C /* PickupCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupCardView.swift; sourceTree = "<group>"; };
+		F0286DA8B3369D2678E6DC47 /* PickupActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupActivity.swift; sourceTree = "<group>"; };
+		F688383CA25A6F27BA1F3DBB /* PickupPinApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupPinApp.swift; sourceTree = "<group>"; };
+		FBCE55EFAFE58C59FAC3000D /* PickupStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupStore.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B4E7263726E714F5B81A15D1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				119C922A278A1F425440BEA1 /* PickupCore.xcframework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		02E0E31170B800575C19678E /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				482452798E20D0C046ED0838 /* PickupCore.xcframework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		1B3FA823D166BB369B49D71F /* PickupPin */ = {
+			isa = PBXGroup;
+			children = (
+				B4ED39D53B06E62AF8CFD16B /* AddPickupView.swift */,
+				135875F886C4B4E4D867454A /* AllCodesView.swift */,
+				418899DEC1D07645C66F5FF7 /* AppearanceSettingsView.swift */,
+				1FB9624BB5C1DC17BC4AEE22 /* AppSettings.swift */,
+				949C85D1984D23C1DFC9AB33 /* Assets.xcassets */,
+				C02C940790647B38FF438E6A /* DesignSystem.swift */,
+				6202895522D3FA79DDFB0CBB /* HomeView.swift */,
+				32F1D7C6ED0F10D9C3CB2FE1 /* LiveActivitySettingsView.swift */,
+				F0286DA8B3369D2678E6DC47 /* PickupActivity.swift */,
+				39AFDF7AA7502F3332FCAE59 /* PickupDetailView.swift */,
+				F688383CA25A6F27BA1F3DBB /* PickupPinApp.swift */,
+				FBCE55EFAFE58C59FAC3000D /* PickupStore.swift */,
+				2C177154019E2B1FD5972397 /* PinPickupCodeIntent.swift */,
+				8957B42CA7308BC12BC83ED4 /* RootView.swift */,
+				4E82948F1BD82FBFFFDA118B /* SettingsView.swift */,
+				A87E381F924767FFA706F26B /* ShortcutSetupView.swift */,
+				2B916B9BCC624323DA884381 /* StatsView.swift */,
+			);
+			path = PickupPin;
+			sourceTree = "<group>";
+		};
+		401EA73E140E0159C5CC81EF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D909177602600085A1132D61 /* PickupPin.app */,
+				20EE3C30FE14E8F432E5FB63 /* PickupPinWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CCEA64A9B7E429BF5624F9E6 = {
+			isa = PBXGroup;
+			children = (
+				1B3FA823D166BB369B49D71F /* PickupPin */,
+				D9840CF42042AC65C2842100 /* PickupPinWidget */,
+				CF1088ADBCDEB77274839F2D /* Shared */,
+				02E0E31170B800575C19678E /* Frameworks */,
+				401EA73E140E0159C5CC81EF /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CF1088ADBCDEB77274839F2D /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				69591357DB031C55C646D54A /* Assets.xcassets */,
+				0F303B5D48C0FEC7A81FE07A /* BrandAsset.swift */,
+				7A271092D5FB53D6D53B4148 /* IslandExpandedContent.swift */,
+				B4F3351E69932464EBFAA39D /* MarkTakenIntent.swift */,
+				2C8DC2A6F0C2F960C96367A0 /* PickupActivityAttributes.swift */,
+				E6F971354489B82B6D43DE1C /* PickupCardView.swift */,
+				D88AB23F00CE1A609540AA6E /* PickupModel.swift */,
+				7E5EC0BBA3B68601FB2CE125 /* PickupStyle.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		D9840CF42042AC65C2842100 /* PickupPinWidget */ = {
+			isa = PBXGroup;
+			children = (
+				1C99D9E15984CB25E689B52B /* PickupLiveActivityWidget.swift */,
+			);
+			path = PickupPinWidget;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0641E2ABF629F66065BE662B /* PickupPin */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E5B19654983B460BE43A1F59 /* Build configuration list for PBXNativeTarget "PickupPin" */;
+			buildPhases = (
+				57A0980AE45FEAE14D67A1ED /* Sources */,
+				0F9E8FC8C57DB4E16BA2CD4C /* Resources */,
+				B4E7263726E714F5B81A15D1 /* Frameworks */,
+				4429A8D4A8EFE63F56F65A2F /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DD3D2CF11BC8A3929BFD4EE1 /* PBXTargetDependency */,
+			);
+			name = PickupPin;
+			packageProductDependencies = (
+			);
+			productName = PickupPin;
+			productReference = D909177602600085A1132D61 /* PickupPin.app */;
+			productType = "com.apple.product-type.application";
+		};
+		46B31366AADB7B23FD0D5BA5 /* PickupPinWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9ECD6F4304E8F5A0BE1B56F6 /* Build configuration list for PBXNativeTarget "PickupPinWidget" */;
+			buildPhases = (
+				94604FB03C987AFCC0A40E93 /* Sources */,
+				F5F654E911121CEB923E1180 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PickupPinWidget;
+			packageProductDependencies = (
+			);
+			productName = PickupPinWidget;
+			productReference = 20EE3C30FE14E8F432E5FB63 /* PickupPinWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		25E06B8EF44897E15C199020 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					0641E2ABF629F66065BE662B = {
+						ProvisioningStyle = Automatic;
+					};
+					46B31366AADB7B23FD0D5BA5 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = FBBCE258528986915DDD507D /* Build configuration list for PBXProject "PickupPin" */;
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = CCEA64A9B7E429BF5624F9E6;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 401EA73E140E0159C5CC81EF /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0641E2ABF629F66065BE662B /* PickupPin */,
+				46B31366AADB7B23FD0D5BA5 /* PickupPinWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0F9E8FC8C57DB4E16BA2CD4C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D48A27B46D3E39844B8EE9C5 /* Assets.xcassets in Resources */,
+				161DF009BBEA0C19448AEE27 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F5F654E911121CEB923E1180 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4EC414A8365D62408E8806C7 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		57A0980AE45FEAE14D67A1ED /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				63DFFF192C9766AB45541DB4 /* AddPickupView.swift in Sources */,
+				8F76ED4A0DC4C61C35BAC1DB /* AllCodesView.swift in Sources */,
+				0B529889CF14EF5488ED2830 /* AppSettings.swift in Sources */,
+				30D6A90205F56ACAF76A1B83 /* AppearanceSettingsView.swift in Sources */,
+				43C54AC1D357522991C05CF1 /* BrandAsset.swift in Sources */,
+				3E28FF2640325153F6B8E3D9 /* DesignSystem.swift in Sources */,
+				E9B802FABB73624C819B0F3C /* HomeView.swift in Sources */,
+				53EAAFD52126D6C66856C247 /* IslandExpandedContent.swift in Sources */,
+				9E7A0A0096FB5D8DD72E71F3 /* LiveActivitySettingsView.swift in Sources */,
+				C11BB52BFBE076D67E8B633C /* MarkTakenIntent.swift in Sources */,
+				9877D4E4C8C6EF39B07F2254 /* PickupActivity.swift in Sources */,
+				BBB16A4A165526212B162640 /* PickupActivityAttributes.swift in Sources */,
+				4F75B0F0E8947715248A3F61 /* PickupCardView.swift in Sources */,
+				F13825D4E7C159194F25021A /* PickupDetailView.swift in Sources */,
+				47BA0E24ABDC15E292AD1E2A /* PickupModel.swift in Sources */,
+				73159296F39DF91BDD14CDFE /* PickupPinApp.swift in Sources */,
+				79FE5A7D9FCF3B5FB567824B /* PickupStore.swift in Sources */,
+				FEEE49BA8987665932E45192 /* PickupStyle.swift in Sources */,
+				F784331E5E06C3A4F54EEB4F /* PinPickupCodeIntent.swift in Sources */,
+				C1F26FEAA9849C480F165660 /* RootView.swift in Sources */,
+				FD628DB79D5A8EBA32DC552E /* SettingsView.swift in Sources */,
+				FFD1AF3A14AFC5BF63731EC7 /* ShortcutSetupView.swift in Sources */,
+				29B7B4F042F11C19B2BF1130 /* StatsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		94604FB03C987AFCC0A40E93 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01FA0E23352BEAF8DFA92A9D /* BrandAsset.swift in Sources */,
+				550CAF136EAD7701A1C002DE /* IslandExpandedContent.swift in Sources */,
+				E1FE0338CD85EDE2C795596D /* MarkTakenIntent.swift in Sources */,
+				EA0B0046A682A6339FFAECFC /* PickupActivityAttributes.swift in Sources */,
+				81B283407BA78D68215D5D44 /* PickupCardView.swift in Sources */,
+				5DB0EF9AAF18C29535D371A0 /* PickupLiveActivityWidget.swift in Sources */,
+				B8C91A15E54580EF9854589E /* PickupStyle.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DD3D2CF11BC8A3929BFD4EE1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 46B31366AADB7B23FD0D5BA5 /* PickupPinWidget */;
+			targetProxy = 35E47ABC22BBD2FE67B5B6B5 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0C0438432658D6C9205C1FB3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_LANGUAGE = "zh-Hans";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		54588B87F84D0A2466DE2620 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = "Support/PickupPinWidget-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.rosydawn.pickuppin.widget;
+				PRODUCT_NAME = PickupPinWidget;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) PICKUP_WIDGET";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		66952B2EA39CC9A1E730DE3E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = "Support/PickupPinWidget-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.rosydawn.pickuppin.widget;
+				PRODUCT_NAME = PickupPinWidget;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) PICKUP_WIDGET";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		7275D46DC22C98F0E9C591B8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_LANGUAGE = "zh-Hans";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		8275BF1E3D958592C74FEED3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Frameworks\"",
+				);
+				INFOPLIST_FILE = "Support/PickupPin-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				OTHER_LDFLAGS = "$(inherited) -lc++";
+				PRODUCT_BUNDLE_IDENTIFIER = com.rosydawn.pickuppin;
+				PRODUCT_NAME = PickupPin;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		D737F78DBA717B7727D3AF93 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Frameworks\"",
+				);
+				INFOPLIST_FILE = "Support/PickupPin-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				OTHER_LDFLAGS = "$(inherited) -lc++";
+				PRODUCT_BUNDLE_IDENTIFIER = com.rosydawn.pickuppin;
+				PRODUCT_NAME = PickupPin;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		9ECD6F4304E8F5A0BE1B56F6 /* Build configuration list for PBXNativeTarget "PickupPinWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				66952B2EA39CC9A1E730DE3E /* Debug */,
+				54588B87F84D0A2466DE2620 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E5B19654983B460BE43A1F59 /* Build configuration list for PBXNativeTarget "PickupPin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8275BF1E3D958592C74FEED3 /* Debug */,
+				D737F78DBA717B7727D3AF93 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FBBCE258528986915DDD507D /* Build configuration list for PBXProject "PickupPin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7275D46DC22C98F0E9C591B8 /* Debug */,
+				0C0438432658D6C9205C1FB3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 25E06B8EF44897E15C199020 /* Project object */;
+}

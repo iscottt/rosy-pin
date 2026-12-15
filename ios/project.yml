@@ -1,0 +1,76 @@
+name: PickupPin
+options:
+  bundleIdPrefix: com.rosydawn
+  createIntermediateGroups: true
+  developmentLanguage: zh-Hans
+  deploymentTarget:
+    iOS: "26.0"
+  # 液态玻璃是 iOS 26 引入的材质，部署目标就压在 26.0：
+  # 这样 glassEffect / GlassEffectContainer 全都不需要 #available 分支。
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+    DEVELOPMENT_LANGUAGE: zh-Hans
+    SWIFT_EMIT_LOC_STRINGS: "YES"
+
+targets:
+  PickupPin:
+    type: application
+    platform: iOS
+    sources:
+      - path: PickupPin
+      - path: Shared
+    dependencies:
+      - target: PickupPinWidget
+        embed: true
+      - framework: Frameworks/PickupCore.xcframework
+        embed: false
+    settings:
+      base:
+        INFOPLIST_FILE: Support/PickupPin-Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.rosydawn.pickuppin
+        PRODUCT_NAME: PickupPin
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: "NO"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks"
+        OTHER_LDFLAGS: "$(inherited) -lc++"
+
+  PickupPinWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: PickupPinWidget
+      # 纸箱图必须同时打进扩展：Live Activity 是扩展进程在渲染，
+      # 只放在 App 的 Assets 里，岛上那个位置就是一块空白。
+      - path: Shared/Assets.xcassets
+      - path: Shared/BrandAsset.swift
+      - path: Shared/MarkTakenIntent.swift
+      - path: Shared/IslandExpandedContent.swift
+      - path: Shared/PickupActivityAttributes.swift
+      - path: Shared/PickupCardView.swift
+      - path: Shared/PickupStyle.swift
+    settings:
+      base:
+        INFOPLIST_FILE: Support/PickupPinWidget-Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.rosydawn.pickuppin.widget
+        PRODUCT_NAME: PickupPinWidget
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: "NO"
+        # 小组件进程走静态快照，玻璃要降级成等效的半透明胶囊
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) PICKUP_WIDGET"
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
+
+schemes:
+  PickupPin:
+    build:
+      targets:
+        PickupPin: all
+    run:
+      config: Debug

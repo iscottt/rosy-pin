@@ -1,0 +1,17 @@
+# Rust
+rust/PickupCore/target/
+
+# Xcode
+ios/build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+
+# 由 xcodegen generate 产出，改 project.yml 后重新生成
+# （保留 .xcodeproj 是为了打开即用；团队协作时可以改成忽略）
+# ios/PickupPin.xcodeproj/
+
+# 系统
+.DS_Store

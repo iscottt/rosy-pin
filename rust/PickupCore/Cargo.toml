@@ -1,0 +1,22 @@
+[package]
+name = "pickup_core"
+version = "0.1.0"
+edition = "2021"
+description = "取件码 OCR 解析核心（iOS 通过 staticlib 链接）"
+publish = false
+
+[lib]
+name = "pickup_core"
+crate-type = ["staticlib", "rlib"]
+
+# 零运行时依赖：iOS 侧只需要一个 .a + 一个头文件，不引入任何 crate，
+# 因此 cargo build 不需要联网，CI 也不会因为 registry 抽风而挂。
+[dependencies]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+# 刻意不开 panic = "abort"：FFI 边界上要用 catch_unwind 把 panic 收成空结果，
+# 进程直接 terminate 比返回空列表糟得多。
+strip = true
