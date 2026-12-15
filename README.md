@@ -62,12 +62,14 @@ cd ios && xcodegen generate && open PickupPin.xcodeproj
 ## 跑起来之后
 
 1. 打开「快捷指令」，新建一条：
-   - `截屏`（系统操作，把当前画面存进相册）
-   - `识屏取件码`（本 App 提供，无参数；取最新截图 → Vision OCR → Rust 抽码 → 上岛）
-2. 设置 → 操作按钮 → 快捷指令 → 选这条。第一次按会问相册权限，只读最新截图、图片不出本机。
+   - `截屏`（系统操作，把画面作为图片变量往下传）
+   - `识屏取件码`（本 App 提供；把「截图」参数填成上一步的截屏结果）
+2. 设置 → 操作按钮 → 快捷指令 → 选这条。
+
+图不进相册、也不需要相册权限：Intent 直接拿 `IntentFile` 的字节在内存里跑 Vision，认完就丢。不填参数时会退回「相册最近一张截图」兜底，那条才需要授权。
 3. 遇到取件码页面（驿站短信、菜鸟/丰巢小程序、快递 App 都行），长按操作按钮。屏幕闪一下，岛上升起取件码。
 
-另外，**识屏入口有两个**：`钉住取件码`（文本进）和 `识屏取件码`（无参，自己取最新截图做 OCR），后者是操作按钮的主链路，详情见 `docs/shortcut-setup.md`。
+另外，**识屏入口有两个**：`钉住取件码`（文本进）和 `识屏取件码`（`IntentFile` 图片进，内存里 OCR；没传图才去翻相册兜底），后者是操作按钮的主链路，详情见 `docs/shortcut-setup.md`。
 
 **打开 App（含从后台切回前台）会自动读一次剪贴板**：里面正好是取件短信/取件页文字，就直接收下并上岛；是无关文字则完全静默，不动界面上的任何状态。同一段剪贴板内容只处理一次。注意首次读取时系统会弹「允许粘贴」，这是 iOS 对剪贴板访问的硬性要求，代码里绕不过去。
 
@@ -78,7 +80,8 @@ xcrun simctl launch booted com.rosydawn.pickuppin -demoIngest     # 注入示例
 xcrun simctl launch booted com.rosydawn.pickuppin -seedClipboard  # 先写剪贴板再自动识别（验证自动链路）
 xcrun simctl launch booted com.rosydawn.pickuppin -seedJunk       # 反向用例：剪贴板是无关文字，应当无反应
 xcrun simctl launch booted com.rosydawn.pickuppin -seedTuxiSms    # 兔喜短信原文（站点点名在句子中间）回归用例
-xcrun simctl launch booted com.rosydawn.pickuppin -ocrLatestScreenshot  # 真链路：取相册最新截图 → OCR → 上岛（需先 grant photos）
+xcrun simctl launch booted com.rosydawn.pickuppin -ocrLatestScreenshot  # 兜底链路：取相册最新截图 → OCR → 上岛（需先 grant photos）
+xcrun simctl launch booted com.rosydawn.pickuppin -ocrImage /path/to/shot.png  # 主链路：把这张图当成快捷指令传进来的截图（无需相册权限）
 ```
 
 ## 界面结构

@@ -7,10 +7,10 @@ struct ShortcutSetupView: View {
     @State private var showVideoHint = false
 
     private let steps: [(String, String)] = [
-        ("新建快捷指令", "打开「快捷指令」→ 右上角 + ，第一步放系统操作「截屏」"),
-        ("加「识屏取件码」", "搜索「取件噜」→ 选「识屏取件码」，不用填参数，识字交给 App"),
-        ("挂到操作按钮", "设置 → 操作按钮 → 滑到「快捷指令」→ 选这条"),
-        ("第一次按允许相册", "只读最新那张截图，图片不出本机；之后按一下即上岛")
+        ("加「截屏」", "打开「快捷指令」→ 右上角 + ，第一步放系统操作「截屏」"),
+        ("加「识屏取件码」", "搜索「取件噜」→ 选「识屏取件码」"),
+        ("把截屏拖进去", "长按这条，把「截图」框填成上一步「截屏」的结果"),
+        ("挂到操作按钮", "设置 → 操作按钮 → 滑到「快捷指令」→ 选这条")
     ]
 
     var body: some View {
@@ -24,7 +24,7 @@ struct ShortcutSetupView: View {
                     .foregroundStyle(PickupStyle.text)
                     .padding(.top, 18)
 
-                Text("操作按钮 → 快捷指令「截屏 + 识屏取件码」\n截屏在本机识别，取件码直接钉到灵动岛")
+                Text("截屏交给取件噜认字：图不进相册、不上传\n取件码直接钉到灵动岛")
                     .font(.system(size: 12.5))
                     .foregroundStyle(PickupStyle.subtle)
                     .multilineTextAlignment(.center)
@@ -36,7 +36,7 @@ struct ShortcutSetupView: View {
                 secondaryButton
                     .padding(.top, 10)
 
-                Text("识屏只在手机本地做，截图不上传")
+                Text("图片在内存里认完就丢，连相册权限都不用给")
                     .font(.system(size: 11))
                     .foregroundStyle(PickupStyle.text.opacity(0.32))
                     .padding(.top, 12)

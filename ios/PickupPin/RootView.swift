@@ -115,6 +115,15 @@ struct RootView: View {
             }
             return
         }
+        // 跑 Intent 的真实路径：把一张图片文件当成快捷指令传进来的截图
+        if let index = args.firstIndex(of: "-ocrImage"), index + 1 < args.count {
+            let path = args[index + 1]
+            if let data = try? Data(contentsOf: URL(fileURLWithPath: path)),
+               let capture = try? await ScreenshotScanner.recognize(imageData: data) {
+                _ = await store.ingest(ocrText: capture.text)
+            }
+            return
+        }
         // 反向用例：剪贴板里是无关文字，应该什么都不发生
         if args.contains("-seedJunk") {
             UIPasteboard.general.string = "中午吃什么？楼下那家面馆好像关门了"
