@@ -67,6 +67,8 @@ cd ios && xcodegen generate && open PickupPin.xcodeproj
 2. 设置 → 操作按钮 → 快捷指令 → 选这条。
 
 图不进相册、也不需要相册权限：Intent 直接拿 `IntentFile` 的字节在内存里跑 Vision，认完就丢。不填参数时会退回「相册最近一张截图」兜底，那条才需要授权。
+
+这个 Intent 遵循 `LiveActivityIntent`——后台（快捷指令里）起岛只能走这条路，普通 AppIntent 会被 `ActivityAuthorizationError.visibility`（Target is not foreground）拒掉。`PickupActivity.sync` 会返回 `.started / .updated / .disabled / .failed(reason)`，弹窗按真实结果说话；切回前台时 `RootView` 也会补一次 sync。
 3. 遇到取件码页面（驿站短信、菜鸟/丰巢小程序、快递 App 都行），长按操作按钮。屏幕闪一下，岛上升起取件码。
 
 另外，**识屏入口有两个**：`钉住取件码`（文本进）和 `识屏取件码`（`IntentFile` 图片进，内存里 OCR；没传图才去翻相册兜底），后者是操作按钮的主链路，详情见 `docs/shortcut-setup.md`。

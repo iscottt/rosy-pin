@@ -28,6 +28,8 @@
 
 图片只在内存里过一遍 Vision，认完就丢，不上传、也不落盘。
 
+起岛用的是 `LiveActivityIntent`：只有这类 App Intent 允许 App 在后台调 `Activity.request`。普通 AppIntent 会被 ActivityKit 以「Target is not foreground」拒掉，表现就是取件码存进去了、岛上却什么都没有。万一系统仍然拒绝，快捷指令的弹窗会直接说明原因；回到 App 一下会自动补上。
+
 > 早期版本是去相册里翻「最近一张截图」，但系统的「截屏」动作只是把图往下传，不保证存相册，于是经常报「没找到截屏」。现在改成把图片作为参数送进来，这条路才稳。
 
 没反应时的排查顺序：

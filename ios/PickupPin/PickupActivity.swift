@@ -3,13 +3,31 @@ import Foundation
 
 /// 灵动岛生命周期。
 ///
-/// 一个细节：`Activity.request` 只允许在 App 处于前台或由用户操作触发的
-/// AppIntent 里调用。快捷指令把 AppIntent 拉到后台运行属于后者，所以
-/// 「按一下操作按钮 → 岛上升起取件码」这条链路不需要先把 App 亮出来。
+/// `Activity.request` 默认只允许 App 在前台调用；后台起岛唯一的正规口子是
+/// App Intent 遵循 `LiveActivityIntent`（见 `ScanPickupCodeIntent`）。
+/// 少了这层声明，快捷指令里跑完只会得到 ActivityAuthorizationError.visibility
+/// （「Target is not foreground」），界面上看不出任何异常——数据进去了，岛是空的。
 @MainActor
 final class PickupActivity {
     static let shared = PickupActivity()
     private init() {}
+
+    /// 上一次 sync 的结果，用来把「为什么岛上没东西」如实告诉用户
+    enum Outcome: Equatable {
+        case idle
+        case started
+        case updated
+        case cleared
+        case disabled
+        case failed(String)
+    }
+
+    private(set) var lastOutcome: Outcome = .idle
+
+    private func finish(_ outcome: Outcome) -> Outcome {
+        lastOutcome = outcome
+        return outcome
+    }
 
     /// 手动收走岛上的卡片
     func stop() async {
@@ -36,8 +54,9 @@ final class PickupActivity {
     }
 #endif
 
-    func sync(_ items: [PickupItem]) async {
-        guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+    @discardableResult
+    func sync(_ items: [PickupItem]) async -> Outcome {
+        guard ActivityAuthorizationInfo().areActivitiesEnabled else { return finish(.disabled) }
 
         let running = Activity<PickupActivityAttributes>.activities
 
@@ -45,7 +64,7 @@ final class PickupActivity {
             for activity in running {
                 await activity.end(nil, dismissalPolicy: .immediate)
             }
-            return
+            return finish(.cleared)
         }
 
         let state = PickupActivityAttributes.ContentState(
@@ -61,6 +80,7 @@ final class PickupActivity {
 
         if let existing = running.first(where: { $0.activityState == .active }) {
             await existing.update(content)
+            return finish(.updated)
         } else {
             // 重装 App 时系统会收走旧的 Live Activity，但它可能还留在
             // Activity.activities 里。对着一个已结束的活动 update 是静默无效的，
@@ -74,9 +94,21 @@ final class PickupActivity {
                     content: content,
                     pushType: nil
                 )
+                return finish(.started)
             } catch {
-                // 常见原因：设置里关了实时活动、或用户把该 App 的实时活动禁了
                 print("[PickupActivity] request failed: \(error)")
+                let reason: String
+                switch error {
+                case ActivityAuthorizationError.denied:
+                    reason = "设置里关掉了取件噜的实时活动"
+                case ActivityAuthorizationError.visibility:
+                    reason = "系统只允许前台起岛"
+                case ActivityAuthorizationError.attributesTooLarge:
+                    reason = "卡片内容超过系统上限"
+                default:
+                    reason = error.localizedDescription
+                }
+                return finish(.failed(reason))
             }
         }
     }

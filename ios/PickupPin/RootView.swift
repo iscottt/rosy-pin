@@ -58,6 +58,8 @@ struct RootView: View {
             // 从后台切回来也算「打开 App」，剪贴板里换了新内容就顺手收下
             guard phase == .active else { return }
             Task { await autoIngestClipboard() }
+            // 后台起岛失败（或用户装完新包）时，回到前台补一次，岛就会亮起来
+            Task { await PickupActivity.shared.sync(store.pendingItems) }
         }
     }
 
