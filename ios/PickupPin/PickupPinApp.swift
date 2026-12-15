@@ -78,15 +78,15 @@ struct IslandPreviewScreen: View {
             )
             .ignoresSafeArea()
 
-            IslandExpandedContent(
-                code: "8-2-3017",
-                station: "幸福里小区东门",
-                carrier: "菜鸟驿站",
-                totalCount: 1,
-                cameraWidth: 104
+            IslandExpandedLayout(
+                card: PickupCardModel(
+                    primaryCode: "27-2-0143",
+                    station: "杭州西湖区文三路 118 号店",
+                    carrier: "菜鸟驿站",
+                    totalCount: 6
+                ),
+                simulateCameraRow: true
             )
-            .padding(.horizontal, 12)
-            .padding(.vertical, 12)
             .frame(width: 362)
             .background(Color.black, in: .rect(cornerRadius: 44, style: .continuous))
             .padding(.top, 14)

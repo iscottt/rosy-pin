@@ -127,7 +127,7 @@ App 内部满屏液态玻璃（卡片、按钮、滚动边缘渐隐都是系统�
 - 快捷指令的「截屏」会闪一下屏幕，这是系统行为，绕不过。
 - 解析认的是常见格式：`27-2-0143`（驿站货架码）、`83671290`（丰巢数字码）、带字母的单号；同一页多码会全部收下，分数最高的上岛。识别错了可以在 App 里点「原文」看 OCR 结果反推规则。
 - Rust 静态库目前只打了 `arm64`（真机）和 `arm64-simulator`（Apple Silicon 上的模拟器）。Intel Mac 上跑模拟器需要再加 `x86_64-apple-ios-simulator` slice。
-- 灵动岛展开态的外框圆角由系统绘制，App 改不了；展开态的内容分三块：品牌 + 快递名放摄像头左侧栏、件数放右侧栏、码和「标记已取件」占下方整幅（`Shared/IslandExpandedContent.swift`）。锁屏横幅不再自己铺深色底——iOS 26 外面已经是系统那层液态玻璃，里面再垫一张实底卡会出现两层圆角打架。品牌图放在 `ios/Shared/Assets.xcassets`，App 和 Widget 两个 target 都要引：Live Activity 是扩展进程在渲染，只塞进 App 的资源目录的话，岛上那个位置会是一块空白。`simctl io screenshot` 也拍不到灵动岛浮层，看岛上的内容要截模拟器窗口。
+- 灵动岛展开态的外框圆角由系统绘制，App 改不了；整块内容都放在 `.bottom` 区（`Shared/IslandExpandedContent.swift`）：左边一张大品牌图，右边一列依次是品牌名、驿站名、短虚线、品牌橙大码 + 描边胶囊「标记已取件」（点一下走 `MarkTakenIntent`，不用开 App），不再跟摄像头那一行对齐。锁屏横幅不再自己铺深色底——iOS 26 外面已经是系统那层液态玻璃，里面再垫一张实底卡会出现两层圆角打架。品牌图放在 `ios/Shared/Assets.xcassets`，App 和 Widget 两个 target 都要引：Live Activity 是扩展进程在渲染，只塞进 App 的资源目录的话，岛上那个位置会是一块空白。`simctl io screenshot` 也拍不到灵动岛浮层，看岛上的内容要截模拟器窗口。
 
 ## 想继续改
 

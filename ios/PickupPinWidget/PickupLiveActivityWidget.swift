@@ -24,30 +24,9 @@ struct PickupLiveActivityWidget: Widget {
                 .widgetURL(URL(string: "pickuppin://all"))
         } dynamicIsland: { context in
             DynamicIsland {
-                // 展开态：摄像头两侧的窄栏各放一样东西，下方整幅给码和按钮。
-                // 摄像头左边那条栏：品牌图 + 快递名（原来是空着的）
-                DynamicIslandExpandedRegion(.leading) {
-                    IslandHeaderLead(
-                        carrier: context.state.carrier,
-                        station: context.state.station
-                    )
-                    .padding(.leading, 8)
-                }
-                // 摄像头右边那条栏：还剩几件
-                DynamicIslandExpandedRegion(.trailing) {
-                    IslandHeaderTrail(totalCount: context.state.totalCount)
-                        .padding(.trailing, 8)
-                }
-                // 摄像头下方整幅：大码 + 驿站 + 标记已取件
+                // 展开态：左侧品牌图，右侧品牌名 / 驿站名 / 虚线 / 大码 + 标记已取件。
                 DynamicIslandExpandedRegion(.bottom) {
-                    IslandDetail(
-                        code: context.state.primaryCode,
-                        station: context.state.station
-                    )
-                    // 系统给 bottom 区几乎不留边，码和胶囊贴着岛的圆角走；
-                    // 留出 12pt 才不会在圆角处被切掉。
-                    .padding(.horizontal, 12)
-                    .padding(.bottom, 2)
+                    IslandExpandedDetail(card: context.state.card)
                 }
             } compactLeading: {
                 BrandMark(

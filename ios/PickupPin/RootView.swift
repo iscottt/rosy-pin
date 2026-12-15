@@ -112,6 +112,18 @@ struct RootView: View {
         if args.contains("-pinDemo") {
             await PickupActivity.shared.sync(store.pendingItems)
         }
+        // 验证「兔喜生活」这个品牌分类：塞一条待取件再钉岛
+        if args.contains("-demoTuxi") {
+            await store.add(
+                PickupItem(
+                    code: "8-2-3017",
+                    station: "兔喜生活 文一路店",
+                    carrier: "兔喜生活",
+                    confidence: 1
+                )
+            )
+            await PickupActivity.shared.sync(store.pendingItems)
+        }
         if args.contains("-alertIsland") {
             try? await Task.sleep(nanoseconds: 4_000_000_000)
             await PickupActivity.shared.flashAlertForPreview()

@@ -17,6 +17,7 @@ struct BrandStyle: Equatable {
         if raw.contains("丰巢") { return BrandStyle(title: "丰巢", color: Color(red: 0.93, green: 0.36, blue: 0.20), badge: "丰", asset: "brand-hive") }
         if raw.contains("菜鸟") { return BrandStyle(title: "菜鸟", color: Color(red: 0.15, green: 0.47, blue: 0.95), badge: "菜", asset: "brand-cainiao") }
         if raw.contains("妈妈") { return BrandStyle(title: "妈妈驿站", color: Color(red: 0.16, green: 0.60, blue: 0.42), badge: "妈", asset: "brand-mama") }
+        if raw.contains("兔喜") { return BrandStyle(title: "兔喜生活", color: Color(red: 0.20, green: 0.29, blue: 0.78), badge: "兔", asset: "brand-tuxi") }
         if raw.contains("顺丰") || raw.contains("SF") { return BrandStyle(title: "顺丰", color: Color(red: 0.12, green: 0.12, blue: 0.13), badge: "SF", asset: "brand-sf") }
         if raw.contains("京东") || raw.contains("JDL") { return BrandStyle(title: "京东", color: Color(red: 0.85, green: 0.14, blue: 0.14), badge: "京", asset: "brand-jd") }
         if raw.contains("中通") || raw.contains("ZTO") { return BrandStyle(title: "中通", color: Color(red: 0.06, green: 0.31, blue: 0.65), badge: "中", asset: "brand-zto") }

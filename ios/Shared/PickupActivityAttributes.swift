@@ -28,7 +28,8 @@ extension PickupActivityAttributes.ContentState {
             primaryCode: primaryCode,
             station: station,
             carrier: carrier,
-            totalCount: totalCount
+            totalCount: totalCount,
+            title: carrierDisplay
         )
     }
 }

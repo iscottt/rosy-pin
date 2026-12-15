@@ -10,6 +10,7 @@ enum PickupBrandAsset {
         if raw.contains("丰巢") { return "brand-hive" }
         if raw.contains("菜鸟") { return "brand-cainiao" }
         if raw.contains("妈妈") { return "brand-mama" }
+        if raw.contains("兔喜") { return "brand-tuxi" }
         if raw.contains("顺丰") || raw.contains("SF") { return "brand-sf" }
         if raw.contains("京东") || raw.contains("JDL") { return "brand-jd" }
         if raw.contains("中通") || raw.contains("ZTO") { return "brand-zto" }

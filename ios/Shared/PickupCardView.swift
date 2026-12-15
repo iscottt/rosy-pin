@@ -9,6 +9,9 @@ struct PickupCardModel {
     var station: String
     var carrier: String
     var totalCount: Int
+    /// 卡片抬头。以前写死「快递取件码」，现在直接显示品牌名（菜鸟驿站 / 兔喜生活…），
+    /// 用户一眼就知道自己在哪家驿站取。
+    var title: String = ""
 }
 
 /// 锁屏横幅 / 展开态共用的卡片本体：
@@ -29,7 +32,7 @@ struct PickupCardView: View {
                 BrandMark(carrier: model.carrier, station: model.station, size: boxSize)
 
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("快递取件码")
+                    Text(model.title.isEmpty ? "快递取件码" : model.title)
                         .font(.system(size: compact ? 14 : 15, weight: .semibold))
                         .foregroundStyle(PickupStyle.paper)
                     Text(model.station)
