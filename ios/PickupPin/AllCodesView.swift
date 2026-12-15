@@ -5,6 +5,10 @@ struct AllCodesView: View {
     @State private var store = PickupStore.shared
     @State private var filter: PickupStatus?
     @State private var selected: PickupItem?
+    /// 左滑开了哪一行，同一时间只允许一行
+    @State private var openRow: String?
+    /// 等确认删除的那条
+    @State private var pendingDelete: PickupItem?
 
     private var visible: [PickupItem] {
         guard let filter else { return store.items }
@@ -21,12 +25,25 @@ struct AllCodesView: View {
                 } else {
                     VStack(spacing: 10) {
                         ForEach(visible) { item in
-                            Button {
-                                selected = item
-                            } label: {
-                                AllCodesRow(item: item)
+                            SwipeDeleteContainer(
+                                cornerRadius: 16,
+                                isOpen: openRow == item.id,
+                                onOpenChanged: { open in
+                                    openRow = open ? item.id : (openRow == item.id ? nil : openRow)
+                                },
+                                onDelete: {
+                                    openRow = nil
+                                    pendingDelete = item
+                                }
+                            ) {
+                                Button {
+                                    guard openRow == nil else { return }
+                                    selected = item
+                                } label: {
+                                    AllCodesRow(item: item)
+                                }
+                                .buttonStyle(.plain)
                             }
-                            .buttonStyle(.plain)
                         }
                     }
                 }
@@ -41,6 +58,26 @@ struct AllCodesView: View {
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $selected) { item in
             PickupDetailView(item: item)
+        }
+        .task {
+            if ProcessInfo.processInfo.arguments.contains("-openSwipe") {
+                openRow = visible.first?.id
+            }
+        }
+        .alert(
+            "删除这条取件码？",
+            isPresented: Binding(
+                get: { pendingDelete != nil },
+                set: { if !$0 { pendingDelete = nil } }
+            ),
+            presenting: pendingDelete
+        ) { item in
+            Button("删除", role: .destructive) {
+                Task { await store.remove(item) }
+            }
+            Button("取消", role: .cancel) {}
+        } message: { item in
+            Text("\(item.code) · \(item.stationDisplay)\n删掉之后灵动岛会换下一条待取的码。")
         }
     }
 

@@ -12,6 +12,7 @@ struct PickupDetailView: View {
     /// 钉岛结果：系统在 App 前台时会先压住灵动岛，不给一句话用户会以为没反应
     @State private var pinToast: String?
     @State private var pinError: String?
+    @State private var confirmDelete = false
 
     private var brand: BrandStyle { BrandStyle.of(carrier: item.carrier, station: item.station) }
 
@@ -202,10 +203,7 @@ struct PickupDetailView: View {
             }
 
             Button(role: .destructive) {
-                Task {
-                    await store.remove(item)
-                    dismiss()
-                }
+                confirmDelete = true
             } label: {
                 Text("删除这条")
                     .font(.system(size: 14, weight: .medium))
@@ -214,6 +212,21 @@ struct PickupDetailView: View {
                     .frame(height: 44)
             }
             .buttonStyle(.plain)
+            .confirmationDialog(
+                "删除这条取件码？",
+                isPresented: $confirmDelete,
+                titleVisibility: .visible
+            ) {
+                Button("删除", role: .destructive) {
+                    Task {
+                        await store.remove(item)
+                        dismiss()
+                    }
+                }
+                Button("取消", role: .cancel) {}
+            } message: {
+                Text("\(item.code) · \(item.stationDisplay)，删了找不回来。")
+            }
         }
     }
 }

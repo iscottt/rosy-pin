@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// 首页：大标题 + 右上「+」按钮 + 两张统计卡，
 /// 待取件用两列网格，下面是「所有取件码」标题和一串大行卡片，
@@ -9,6 +10,12 @@ struct HomeView: View {
     @State private var showAdd = false
     @State private var showAll = false
     @State private var selected: PickupItem?
+    /// 左滑开了哪一条：同一时间只允许一行停在「删除」上
+    @State private var openRow: String?
+    /// 等确认删除的那条
+    @State private var pendingDelete: PickupItem?
+    /// 钉岛结果的一句话回执：前台时系统压着灵动岛，不吭声就像没反应
+    @State private var toast: String?
     /// 调试参数：-openDetail 自动打开第一张待取件的详情，-openAdd 直接开识别面板
     @State private var didAutoOpen = false
     /// 简洁模式把标签栏藏了，得留个口子回设置
@@ -63,6 +70,7 @@ struct HomeView: View {
                 }
                 if args.contains("-openAll") { showAll = true }
                 if args.contains("-openDetail") { selected = store.pendingItems.first }
+                if args.contains("-openSwipe") { openRow = recentItems.first?.id }
             }
             .sheet(isPresented: $showSettingsSheet) {
                 NavigationStack { SettingsView() }
@@ -73,7 +81,50 @@ struct HomeView: View {
             .sheet(item: $selected) { item in
                 PickupDetailView(item: item)
             }
+            .overlay(alignment: .bottom) {
+                if let toast {
+                    Label(toast, systemImage: "checkmark.circle.fill")
+                        .font(.system(size: 13.5, weight: .medium))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 12)
+                        .background(.ultraThinMaterial, in: .capsule)
+                        .overlay(Capsule().strokeBorder(.white.opacity(0.14), lineWidth: 0.5))
+                        .padding(.bottom, 96)
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
+            }
+            .alert(
+                "删除这条取件码？",
+                isPresented: Binding(
+                    get: { pendingDelete != nil },
+                    set: { if !$0 { pendingDelete = nil } }
+                ),
+                presenting: pendingDelete
+            ) { item in
+                Button("删除", role: .destructive) {
+                    Task { await store.remove(item) }
+                }
+                Button("取消", role: .cancel) {}
+            } message: { item in
+                Text("\(item.code) · \(item.stationDisplay)\n删掉之后灵动岛会换下一条待取的码。")
+            }
         }
+    }
+
+    /// 长按菜单里的「钉到灵动岛」：结果如实回一句，别让用户以为没反应
+    private func pinToIsland(_ item: PickupItem) async {
+        await store.promote(item)
+        let text: String
+        switch PickupActivity.shared.lastOutcome {
+        case .started, .updated: text = "已钉上灵动岛，回桌面或锁屏就能看到"
+        case .disabled: text = "实时活动被系统关掉了，去设置里打开"
+        case .failed(let reason): text = "没能上岛：\(reason)"
+        case .cleared, .idle: text = "没能起岛，再试一次"
+        }
+        withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) { toast = text }
+        try? await Task.sleep(nanoseconds: 1_600_000_000)
+        withAnimation(.easeOut(duration: 0.2)) { toast = nil }
     }
 
     // MARK: 头部
@@ -148,6 +199,32 @@ struct HomeView: View {
                         PickupGridCard(item: item)
                     }
                     .buttonStyle(.plain)
+                    .contextMenu {
+                        Button {
+                            Task { await pinToIsland(item) }
+                        } label: {
+                            Label("钉到灵动岛", systemImage: "bolt.horizontal.circle.fill")
+                        }
+                        Button {
+                            UIPasteboard.general.string = item.code
+                        } label: {
+                            Label("复制取件码", systemImage: "doc.on.doc")
+                        }
+                        Button {
+                            Task { await store.markTaken(item) }
+                        } label: {
+                            Label("标记已取", systemImage: "checkmark.circle")
+                        }
+                        Divider()
+                        Button(role: .destructive) {
+                            pendingDelete = item
+                        } label: {
+                            Label("删除取件码", systemImage: "trash")
+                        }
+                    } preview: {
+                        PickupGridCard(item: item)
+                            .frame(width: 210)
+                    }
                 }
             }
         }
@@ -177,12 +254,25 @@ struct HomeView: View {
             } else {
                 VStack(spacing: 12) {
                     ForEach(recentItems) { item in
-                        Button {
-                            selected = item
-                        } label: {
-                            PickupLargeRow(item: item)
+                        SwipeDeleteContainer(
+                            cornerRadius: 20,
+                            isOpen: openRow == item.id,
+                            onOpenChanged: { open in
+                                openRow = open ? item.id : (openRow == item.id ? nil : openRow)
+                            },
+                            onDelete: {
+                                openRow = nil
+                                pendingDelete = item
+                            }
+                        ) {
+                            Button {
+                                guard openRow == nil else { return }
+                                selected = item
+                            } label: {
+                                PickupLargeRow(item: item)
+                            }
+                            .buttonStyle(.plain)
                         }
-                        .buttonStyle(.plain)
                     }
                 }
             }

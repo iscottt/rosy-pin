@@ -11,6 +11,7 @@
 		0B529889CF14EF5488ED2830 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FB9624BB5C1DC17BC4AEE22 /* AppSettings.swift */; };
 		119C922A278A1F425440BEA1 /* PickupCore.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 482452798E20D0C046ED0838 /* PickupCore.xcframework */; };
 		161DF009BBEA0C19448AEE27 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 69591357DB031C55C646D54A /* Assets.xcassets */; };
+		17017A33B3F87CB72AEC1625 /* SwipeDeletable.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5685C3BCABCDDFBD890FD4B /* SwipeDeletable.swift */; };
 		26810D96F7CB89E9A89F4350 /* ScreenshotScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = A280909F9201123ACAEA51D0 /* ScreenshotScanner.swift */; };
 		29B7B4F042F11C19B2BF1130 /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B916B9BCC624323DA884381 /* StatsView.swift */; };
 		30D6A90205F56ACAF76A1B83 /* AppearanceSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 418899DEC1D07645C66F5FF7 /* AppearanceSettingsView.swift */; };
@@ -96,6 +97,7 @@
 		B4ED39D53B06E62AF8CFD16B /* AddPickupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddPickupView.swift; sourceTree = "<group>"; };
 		B4F3351E69932464EBFAA39D /* MarkTakenIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkTakenIntent.swift; sourceTree = "<group>"; };
 		C02C940790647B38FF438E6A /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
+		D5685C3BCABCDDFBD890FD4B /* SwipeDeletable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwipeDeletable.swift; sourceTree = "<group>"; };
 		D88AB23F00CE1A609540AA6E /* PickupModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupModel.swift; sourceTree = "<group>"; };
 		D909177602600085A1132D61 /* PickupPin.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PickupPin.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E6F971354489B82B6D43DE1C /* PickupCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupCardView.swift; sourceTree = "<group>"; };
@@ -146,6 +148,7 @@
 				4E82948F1BD82FBFFFDA118B /* SettingsView.swift */,
 				A87E381F924767FFA706F26B /* ShortcutSetupView.swift */,
 				2B916B9BCC624323DA884381 /* StatsView.swift */,
+				D5685C3BCABCDDFBD890FD4B /* SwipeDeletable.swift */,
 			);
 			path = PickupPin;
 			sourceTree = "<group>";
@@ -322,6 +325,7 @@
 				FD628DB79D5A8EBA32DC552E /* SettingsView.swift in Sources */,
 				FFD1AF3A14AFC5BF63731EC7 /* ShortcutSetupView.swift in Sources */,
 				29B7B4F042F11C19B2BF1130 /* StatsView.swift in Sources */,
+				17017A33B3F87CB72AEC1625 /* SwipeDeletable.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -385,7 +389,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_LANGUAGE = "zh-Hans";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -400,7 +404,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.6;
+				MARKETING_VERSION = 1.7;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -475,7 +479,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_LANGUAGE = "zh-Hans";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -496,7 +500,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.6;
+				MARKETING_VERSION = 1.7;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
