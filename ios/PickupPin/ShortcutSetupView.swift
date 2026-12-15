@@ -80,7 +80,6 @@ struct ShortcutSetupView: View {
                 RoundedRectangle(cornerRadius: 26, style: .continuous)
                     .strokeBorder(PickupStyle.text.opacity(0.22), lineWidth: 0.5)
             )
-            .shadow(color: Color(red: 0.20, green: 0.50, blue: 0.98).opacity(0.40), radius: 22, y: 10)
     }
 
     private var primaryButton: some View {
@@ -95,17 +94,9 @@ struct ShortcutSetupView: View {
                 Text("打开快捷指令 App")
                     .font(.system(size: 15, weight: .semibold))
             }
-            .foregroundStyle(PickupStyle.canvas)
             .frame(maxWidth: .infinity)
             .frame(height: 50)
-            .background(
-                LinearGradient(
-                    colors: [Color(red: 0.34, green: 0.62, blue: 1.00), Color(red: 0.16, green: 0.44, blue: 0.96)],
-                    startPoint: .top,
-                    endPoint: .bottom
-                ),
-                in: .capsule
-            )
+            .primaryAction()
         }
         .buttonStyle(.plain)
     }
