@@ -103,6 +103,10 @@ enum ScreenshotScanner {
         if "。！？!?…；;：:”」".contains(tail) { return false }
         // 停在数字/字母上，多半是取件码或运单号，断句更安全
         if tail.isASCII && (tail.isNumber || tail.isLetter) { return false }
+        // 「信息」+「10690000」这种抬头和发送号码本来不是一句话，拼起来会被当成取件码
+        if previous.count <= 4, next.prefix(4).allSatisfy({ $0.isASCII && $0.isNumber }) {
+            return false
+        }
         return true
     }
 

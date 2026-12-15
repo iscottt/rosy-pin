@@ -9,6 +9,9 @@ struct PickupDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var copied = false
     @State private var settings = AppSettings.shared
+    /// 钉岛结果：系统在 App 前台时会先压住灵动岛，不给一句话用户会以为没反应
+    @State private var pinToast: String?
+    @State private var pinError: String?
 
     private var brand: BrandStyle { BrandStyle.of(carrier: item.carrier, station: item.station) }
 
@@ -36,6 +39,24 @@ struct PickupDetailView: View {
         .preferredColorScheme(.dark)
         .presentationDetents([.fraction(0.92), .large])
         .presentationDragIndicator(.visible)
+        .overlay(alignment: .bottom) {
+            if let pinToast {
+                Label(pinToast, systemImage: "checkmark.circle.fill")
+                    .font(.system(size: 13.5, weight: .medium))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 12)
+                    .background(.ultraThinMaterial, in: .capsule)
+                    .overlay(Capsule().strokeBorder(.white.opacity(0.14), lineWidth: 0.5))
+                    .padding(.bottom, 46)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+        .alert("没能上岛", isPresented: Binding(get: { pinError != nil }, set: { if !$0 { pinError = nil } })) {
+            Button("知道了", role: .cancel) {}
+        } message: {
+            Text(pinError ?? "")
+        }
     }
 
     private var codeCard: some View {
@@ -113,8 +134,25 @@ struct PickupDetailView: View {
         VStack(spacing: 10) {
             Button {
                 Task {
+                    guard item.status == .pending else {
+                        pinError = "这条已经取过了，岛上只钉待取的码。先点「恢复待取」再钉。"
+                        return
+                    }
                     await store.promote(item)
-                    dismiss()
+                    switch PickupActivity.shared.lastOutcome {
+                    case .started, .updated:
+                        withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
+                            pinToast = "已钉上灵动岛，回桌面或锁屏就能看到"
+                        }
+                        try? await Task.sleep(nanoseconds: 1_800_000_000)
+                        dismiss()
+                    case .disabled:
+                        pinError = "系统设置里关掉了取件噜的「实时活动」。到 设置 › 取件噜 › 实时活动 打开后再点一次。"
+                    case .failed(let reason):
+                        pinError = "码已经存好了，但没能上岛：\(reason)"
+                    case .cleared, .idle:
+                        pinError = "没能起岛，请再点一次。"
+                    }
                 }
             } label: {
                 Label("钉到灵动岛", systemImage: "bolt.horizontal.circle.fill")

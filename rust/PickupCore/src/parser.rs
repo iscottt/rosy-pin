@@ -86,6 +86,15 @@ pub fn parse(text: &str) -> Report {
             let nearby_context = window(&lines, idx, 1).iter().any(|l| contains_any(l, CONTEXT_KEYWORDS));
             let negative = contains_any(line, NEGATIVE_KEYWORDS);
 
+            // 纯数字的长串（6~10 位）结构和短信发送号码一模一样，只看形状分不清，
+            // 没有「取件码」字样就别当码：10690000 这种端口号常常跟着通知一起被 OCR 到。
+            let bare_numeric = !code.contains('-')
+                && code.len() >= 6
+                && code.bytes().all(|b| b.is_ascii_digit());
+            if bare_numeric && !same_line_strong && !previous_is_code_label(&lines, idx) {
+                continue;
+            }
+
             let mut score = base;
             if same_line_strong {
                 score += 0.30;
@@ -143,6 +152,18 @@ pub fn parse(text: &str) -> Report {
         stations: stations.into_iter().map(|(_, name, _)| name).collect(),
         lines: lines.len(),
     }
+}
+
+/// 「取件码」单独一行、码在下一行，是截图里最常见的版式
+fn previous_is_code_label(lines: &[String], idx: usize) -> bool {
+    if idx == 0 {
+        return false;
+    }
+    let prev = lines[idx - 1]
+        .trim()
+        .trim_end_matches(|c: char| c == ':' || c == '：' || c.is_whitespace());
+    const LABELS: &[&str] = &["取件码", "取货码", "提货码", "领取码", "取件编号", "取件号"];
+    LABELS.contains(&prev)
 }
 
 /// 全角转半角、压掉码里的幽灵空格、统一各种破折号
@@ -230,12 +251,12 @@ fn classify(run: &str) -> Option<(String, f32)> {
                     && (a.len() + b.len()) >= 2;
                 ok.then(|| (format!("{a}-{b}-{c}"), 0.55))
             }
-            // 8-2456 / 12-3096
+            // 8-2456 / 12-3096 / 2-74820（菜鸟驿站短信里的两段码，尾部会有 5 位）
             2 => {
                 if parts[0].len() == 4 {
                     return None;
                 }
-                let ok = parts[0].len() <= 3 && (2..=4).contains(&parts[1].len());
+                let ok = parts[0].len() <= 3 && (2..=5).contains(&parts[1].len());
                 ok.then(|| (r.to_string(), 0.34))
             }
             // 12345678 ：丰巢数字码
@@ -396,9 +417,33 @@ fn inline_station(line: &str) -> Option<String> {
         if trimmed.chars().filter(|c| c.is_ascii_digit()).count() > 6 {
             continue;
         }
-        return Some(trimmed.to_string());
+        // 「杭州市西湖区三墩镇白马尊邸店」——行政区划在前，点名在后，砍到最后一个区划之后
+        let trimmed = trim_admin_prefix(trimmed);
+        if !TAILS.iter().any(|t| trimmed.ends_with(t)) {
+            continue;
+        }
+        return Some(trimmed);
     }
     None
+}
+
+/// 把点名前面串着的行政区划砍掉：杭州市西湖区三墩镇白马尊邸店 → 白马尊邸店
+fn trim_admin_prefix(name: &str) -> String {
+    const MARKS: &[&str] = &["街道", "镇", "乡", "区", "县", "市", "路", "街", "道", "苑", "园"];
+    const TAILS: &[&str] = &["店", "驿站", "服务点", "快递柜", "智能柜", "柜", "站", "自提点", "超市", "服务中心"];
+    for mark in MARKS {
+        if let Some(pos) = name.rfind(mark) {
+            let rest = name[pos + mark.len()..].trim();
+            let count = rest.chars().count();
+            if (3..=14).contains(&count)
+                && rest.chars().filter(|c| is_cjk(*c)).count() >= 2
+                && TAILS.iter().any(|t| rest.ends_with(t))
+            {
+                return rest.to_string();
+            }
+        }
+    }
+    name.to_string()
 }
 
 /// 按标点和「取件码/地址」这类结构性词切句，给 inline_station 用。
@@ -577,6 +622,36 @@ mod tests {
         assert_eq!(c.carrier.as_deref(), Some("兔喜生活"));
         assert_eq!(c.station.as_deref(), Some("白马尊邸店"), "{:?}", report.stations);
     }
+
+    /// 菜鸟短信：两段码尾部 5 位（2-74820），点名前面还串着区镇地址。
+    #[test]
+    fn cainiao_sms_two_part_code() {
+        let ocr = "【菜鸟驿站】您有2个包裹在杭州市西湖区三墩镇白马尊邸店，取件码2-74820等，请到站扫码亮灯取件";
+        let report = parse(ocr);
+        assert_eq!(report.codes.len(), 1, "{:?}", report.codes);
+        let c = &report.codes[0];
+        assert_eq!(c.code, "2-74820");
+        assert_eq!(c.carrier.as_deref(), Some("菜鸟驿站"));
+        assert_eq!(c.station.as_deref(), Some("白马尊邸店"), "{:?}", report.stations);
+    }
+
+    /// 短信顶部的「信息 / 10690000」是发送方抬头，别当成丰巢码收进来。
+    #[test]
+    fn sender_number_is_not_a_code() {
+        let ocr = "信息\n10690000\n【菜鸟驿站】您有2个包裹在杭州市西湖区三墩镇白马尊邸店，取件码2-74820等，请到站扫码亮灯取件";
+        let report = parse(ocr);
+        let codes: Vec<_> = report.codes.iter().map(|c| c.code.as_str()).collect();
+        assert_eq!(codes, vec!["2-74820"], "{:?}", report.codes);
+    }
+
+    /// 「取件码」单独一行、码在下一行，这种版式仍然要认
+    #[test]
+    fn numeric_code_under_label_line() {
+        let ocr = "丰巢智能柜\n取件码\n83671290";
+        let report = parse(ocr);
+        assert!(report.codes.iter().any(|c| c.code == "83671290"), "{:?}", report.codes);
+    }
+
 
     #[test]
     fn json_is_wellformed() {

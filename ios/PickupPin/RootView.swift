@@ -120,9 +120,13 @@ struct RootView: View {
         // 跑 Intent 的真实路径：把一张图片文件当成快捷指令传进来的截图
         if let index = args.firstIndex(of: "-ocrImage"), index + 1 < args.count {
             let path = args[index + 1]
-            if let data = try? Data(contentsOf: URL(fileURLWithPath: path)),
-               let capture = try? await ScreenshotScanner.recognize(imageData: data) {
+            do {
+                let data = try Data(contentsOf: URL(fileURLWithPath: path))
+                let capture = try await ScreenshotScanner.recognize(imageData: data)
+                NSLog("[ocrImage] OCR\n%@", capture.text)
                 _ = await store.ingest(ocrText: capture.text)
+            } catch {
+                NSLog("[ocrImage] failed: %@", "\(error)")
             }
             return
         }
