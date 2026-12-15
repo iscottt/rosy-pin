@@ -6,11 +6,6 @@
 
 ![锁屏取件卡](preview/card-lock-screen.png)
 
-![展开态灵动岛版式预览](preview/ui-island-expanded.png)
-
-> 上面两张是用仓库里的真实视图代码（`PickupCardView`）离屏渲染出来的**版式预览**，
-> 不是真机截图；真机截图见下方「跑起来」一节。
-
 ## 它怎么跑通的
 
 操作按钮本身不能识屏，它能做的是「运行一条快捷指令」。所以整条链路是这样接的：
@@ -45,7 +40,7 @@ ios/
   PickupPin/            App：主界面、仓库、Live Activity 控制、App Intent
   PickupPinWidget/      Widget Extension：灵动岛与锁屏横幅
   Support/              Info.plist
-tools/render_card/      离屏渲染出图工具（就是上面两张图的来源）
+tools/render_card/      离屏渲染出图工具（文首那张锁屏卡就是它出的）
 ```
 
 ## 构建
