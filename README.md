@@ -59,6 +59,33 @@ cd ios && xcodegen generate && open PickupPin.xcodeproj
 
 改了 Rust 代码后重跑 `./scripts/build-rust.sh`，然后 Clean Build。
 
+## 发版
+
+版本号只有一处真源：`ios/project.yml` 的 `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION`。改完推到 main，`.github/workflows/release.yml` 会接着做完剩下的事：
+
+1. 读版本号；`v<版本>` 已经在远端就整条流程跳过——重复推送不会重复发版。
+2. 用上一个 tag 到 HEAD 之间的提交信息拼出这次的改动清单。
+3. 打 annotated tag 并推到远端。
+4. `gh release create` 建 Release；`dist/QuJianLu-<版本>.ipa` 存在就顺手作为附件传上去。
+5. 把这段日志插进 `CHANGELOG.md` 顶部并提交（带 `[skip ci]`，不会再触发一轮）。
+
+所以本地只要三步：
+
+```bash
+# 1. 改 ios/project.yml 里的 MARKETING_VERSION / CURRENT_PROJECT_VERSION
+# 2. 打一个未签名 IPA 放进 dist/（可选，没有就只发 tag 和日志）
+xcodebuild -project ios/PickupPin.xcodeproj -scheme PickupPin -sdk iphoneos \
+  -configuration Release -derivedDataPath /tmp/pinarchive \
+  CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+rm -rf /tmp/ipastage && mkdir -p /tmp/ipastage/Payload
+cp -R /tmp/pinarchive/Build/Products/Release-iphoneos/PickupPin.app /tmp/ipastage/Payload/
+(cd /tmp/ipastage && zip -qry -X "$OLDPWD/dist/QuJianLu-1.6.ipa" Payload)   # 版本号按需改
+# 3. 提交推送
+git add -A && git commit -m "feat: …；1.6" && git push
+```
+
+`ci.yml` 只跑便宜的部分：`cargo test --offline` 和「工程文件里的版本号是否齐全」。整包编译留在本地和发版时做——跑在 GitHub 的 macOS runner 上太贵也太慢。
+
 ## 跑起来之后
 
 1. 打开「快捷指令」，新建一条：

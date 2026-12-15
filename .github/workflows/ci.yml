@@ -1,0 +1,36 @@
+name: CI
+
+# 提交前最便宜的那张网：Rust 解析规则的单测、工程文件里的版本号是否齐全。
+# iOS 的整包编译放到本地/发版时做，跑在 GitHub 的 macOS runner 上太贵也太慢。
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    name: Rust 解析核心
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: cargo test
+        run: cargo test --offline --manifest-path rust/PickupCore/Cargo.toml
+
+  project:
+    name: 工程文件版本号
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 检查 ios/project.yml
+        run: |
+          set -eu
+          VERSION=$(grep -E '^[[:space:]]*MARKETING_VERSION:' ios/project.yml | head -1 | sed -E 's/.*"([^"]+)".*/\1/')
+          BUILD=$(grep -E '^[[:space:]]*CURRENT_PROJECT_VERSION:' ios/project.yml | head -1 | sed -E 's/.*"([^"]+)".*/\1/')
+          test -n "${VERSION}" || { echo "::error::缺少 MARKETING_VERSION"; exit 1; }
+          test -n "${BUILD}" || { echo "::error::缺少 CURRENT_PROJECT_VERSION"; exit 1; }
+          echo "当前版本 ${VERSION}（build ${BUILD}）"
