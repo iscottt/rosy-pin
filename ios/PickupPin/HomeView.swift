@@ -219,15 +219,20 @@ struct PickupGridCard: View {
 
             Spacer(minLength: 6)
 
-            VStack(alignment: .leading, spacing: 2) {
+            // 品牌名靠左、驿站靠右，一行读完，别把格子撑高
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text(item.carrierDisplay)
-                    .font(.system(size: 12, weight: .medium))
+                    .font(.system(size: 11.5, weight: .medium))
                     .foregroundStyle(PickupStyle.subtle)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                Spacer(minLength: 2)
                 Text(item.stationDisplay)
-                    .font(.system(size: 11.5))
+                    .font(.system(size: 11))
                     .foregroundStyle(PickupStyle.subtle.opacity(0.8))
                     .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+                    .truncationMode(.tail)
             }
         }
         .padding(14)
