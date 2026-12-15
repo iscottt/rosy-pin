@@ -52,5 +52,15 @@ struct PickupShortcuts: AppShortcutsProvider {
             shortTitle: "钉住取件码",
             systemImageName: "shippingbox"
         )
+        // 操作按钮那条更常用：自己截屏自己认字，快捷指令里只放「截屏 + 识屏取件码」两步
+        AppShortcut(
+            intent: ScanPickupCodeIntent(),
+            phrases: [
+                "用 \(.applicationName) 识屏取件码",
+                "\(.applicationName) 扫一下取件码"
+            ],
+            shortTitle: "识屏取件码",
+            systemImageName: "text.viewfinder"
+        )
     }
 }

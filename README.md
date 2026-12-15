@@ -62,13 +62,14 @@ cd ios && xcodegen generate && open PickupPin.xcodeproj
 ## 跑起来之后
 
 1. 打开「快捷指令」，新建一条：
-   - `截屏`
-   - `从图像中提取文本`（把上一步的截图传进去）
-   - `钉住取件码`（本 App 提供，文本填上一步的输出）
-2. 设置 → 操作按钮 → 快捷指令 → 选这条。
+   - `截屏`（系统操作，把当前画面存进相册）
+   - `识屏取件码`（本 App 提供，无参数；取最新截图 → Vision OCR → Rust 抽码 → 上岛）
+2. 设置 → 操作按钮 → 快捷指令 → 选这条。第一次按会问相册权限，只读最新截图、图片不出本机。
 3. 遇到取件码页面（驿站短信、菜鸟/丰巢小程序、快递 App 都行），长按操作按钮。屏幕闪一下，岛上升起取件码。
 
-另外，**打开 App（含从后台切回前台）会自动读一次剪贴板**：里面正好是取件短信/取件页文字，就直接收下并上岛；是无关文字则完全静默，不动界面上的任何状态。同一段剪贴板内容只处理一次。注意首次读取时系统会弹「允许粘贴」，这是 iOS 对剪贴板访问的硬性要求，代码里绕不过去。
+另外，**识屏入口有两个**：`钉住取件码`（文本进）和 `识屏取件码`（无参，自己取最新截图做 OCR），后者是操作按钮的主链路，详情见 `docs/shortcut-setup.md`。
+
+**打开 App（含从后台切回前台）会自动读一次剪贴板**：里面正好是取件短信/取件页文字，就直接收下并上岛；是无关文字则完全静默，不动界面上的任何状态。同一段剪贴板内容只处理一次。注意首次读取时系统会弹「允许粘贴」，这是 iOS 对剪贴板访问的硬性要求，代码里绕不过去。
 
 模拟器里没有操作按钮，用启动参数直接走一遍识别链路：
 
@@ -77,6 +78,7 @@ xcrun simctl launch booted com.rosydawn.pickuppin -demoIngest     # 注入示例
 xcrun simctl launch booted com.rosydawn.pickuppin -seedClipboard  # 先写剪贴板再自动识别（验证自动链路）
 xcrun simctl launch booted com.rosydawn.pickuppin -seedJunk       # 反向用例：剪贴板是无关文字，应当无反应
 xcrun simctl launch booted com.rosydawn.pickuppin -seedTuxiSms    # 兔喜短信原文（站点点名在句子中间）回归用例
+xcrun simctl launch booted com.rosydawn.pickuppin -ocrLatestScreenshot  # 真链路：取相册最新截图 → OCR → 上岛（需先 grant photos）
 ```
 
 ## 界面结构
@@ -91,7 +93,7 @@ xcrun simctl launch booted com.rosydawn.pickuppin -seedTuxiSms    # 兔喜短信
 
 深浅色靠 `PickupStyle` 里一组自适应语义色（`text` / `canvas` / `subtle` / `cardFill` / `fieldFill`）＋ `AppBackdrop` 的两套渐变，业务视图里不写死白色。
 
-下钻与弹层：`ShortcutSetupView`（装快捷指令、配置步骤）、`AllCodesView`（全部码 + 待取/已取/已过期筛选）、`PickupDetailView`（大码 + 元信息 + 钉到灵动岛/复制/标记已取/删除）、`AddPickupView`（粘贴识别 + 手动录入）。
+下钻与弹层：`ShortcutSetupView`（截屏 + 识屏两步配置引导）、`AllCodesView`（全部码 + 待取/已取/已过期筛选）、`PickupDetailView`（大码 + 元信息 + 钉到灵动岛/复制/标记已取/删除）、`AddPickupView`（粘贴识别 + 手动录入）。
 
 截图调试参数（仅 Debug 生效，用来在模拟器里直达某一页截图）：
 

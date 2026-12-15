@@ -7,10 +7,10 @@ struct ShortcutSetupView: View {
     @State private var showVideoHint = false
 
     private let steps: [(String, String)] = [
-        ("安装快捷指令", "点上方按钮安装「钉住取件码」快捷指令"),
-        ("创建自动化", "打开「快捷指令」→ 自动化 → 收到信息时 → 立即运行"),
-        ("第一次运行会弹权限", "允许读取剪贴板与通知即可，之后全自动"),
-        ("长按操作按钮也能用", "设置 → 操作按钮 → 快捷指令 → 选这条")
+        ("新建快捷指令", "打开「快捷指令」→ 右上角 + ，第一步放系统操作「截屏」"),
+        ("加「识屏取件码」", "搜索「取件噜」→ 选「识屏取件码」，不用填参数，识字交给 App"),
+        ("挂到操作按钮", "设置 → 操作按钮 → 滑到「快捷指令」→ 选这条"),
+        ("第一次按允许相册", "只读最新那张截图，图片不出本机；之后按一下即上岛")
     ]
 
     var body: some View {
@@ -19,12 +19,12 @@ struct ShortcutSetupView: View {
                 shortcutIcon
                     .padding(.top, 28)
 
-                Text("自动识别取件短信")
+                Text("按一下，取件码就上岛")
                     .font(.system(size: 20, weight: .bold))
                     .foregroundStyle(PickupStyle.text)
                     .padding(.top, 18)
 
-                Text("通过快捷指令自动化，实现收到短信时自动识别\n并提取取件码信息")
+                Text("操作按钮 → 快捷指令「截屏 + 识屏取件码」\n截屏在本机识别，取件码直接钉到灵动岛")
                     .font(.system(size: 12.5))
                     .foregroundStyle(PickupStyle.subtle)
                     .multilineTextAlignment(.center)
@@ -36,7 +36,7 @@ struct ShortcutSetupView: View {
                 secondaryButton
                     .padding(.top, 10)
 
-                Text("需要先安装取件码快捷指令")
+                Text("识屏只在手机本地做，截图不上传")
                     .font(.system(size: 11))
                     .foregroundStyle(PickupStyle.text.opacity(0.32))
                     .padding(.top, 12)
@@ -80,7 +80,7 @@ struct ShortcutSetupView: View {
                 RoundedRectangle(cornerRadius: 26, style: .continuous)
                     .strokeBorder(PickupStyle.text.opacity(0.22), lineWidth: 0.5)
             )
-            .shadow(color: Color(red: 0.45, green: 0.35, blue: 0.9).opacity(0.45), radius: 24, y: 10)
+            .shadow(color: Color(red: 0.20, green: 0.50, blue: 0.98).opacity(0.40), radius: 22, y: 10)
     }
 
     private var primaryButton: some View {
@@ -90,9 +90,9 @@ struct ShortcutSetupView: View {
             }
         } label: {
             HStack(spacing: 8) {
-                Image(systemName: "arrow.down.circle.fill")
+                Image(systemName: "arrow.up.right.square.fill")
                     .font(.system(size: 15, weight: .semibold))
-                Text("安装快捷指令")
+                Text("打开快捷指令 App")
                     .font(.system(size: 15, weight: .semibold))
             }
             .foregroundStyle(PickupStyle.canvas)
@@ -100,7 +100,7 @@ struct ShortcutSetupView: View {
             .frame(height: 50)
             .background(
                 LinearGradient(
-                    colors: [Color(red: 0.98, green: 0.42, blue: 0.42), Color(red: 0.94, green: 0.28, blue: 0.30)],
+                    colors: [Color(red: 0.34, green: 0.62, blue: 1.00), Color(red: 0.16, green: 0.44, blue: 0.96)],
                     startPoint: .top,
                     endPoint: .bottom
                 ),

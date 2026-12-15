@@ -108,6 +108,13 @@ struct RootView: View {
         if args.contains("-seedTuxiSms") {
             UIPasteboard.general.string = "【兔喜生活】您有包裹已到达白马尊邸店，取件码为22-4-5109，地址:墩池路金禹社区附近27米白马尊邸16-1商铺"
         }
+        // 走「截图 → Vision OCR → 解析」这条真链路：先往相册塞一张图再启动
+        if args.contains("-ocrLatestScreenshot") {
+            if let capture = try? await ScreenshotScanner.latestScreenshot(maxAge: 3600) {
+                _ = await store.ingest(ocrText: capture.text)
+            }
+            return
+        }
         // 反向用例：剪贴板里是无关文字，应该什么都不发生
         if args.contains("-seedJunk") {
             UIPasteboard.general.string = "中午吃什么？楼下那家面馆好像关门了"

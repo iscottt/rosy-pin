@@ -11,6 +11,7 @@
 		0B529889CF14EF5488ED2830 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FB9624BB5C1DC17BC4AEE22 /* AppSettings.swift */; };
 		119C922A278A1F425440BEA1 /* PickupCore.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 482452798E20D0C046ED0838 /* PickupCore.xcframework */; };
 		161DF009BBEA0C19448AEE27 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 69591357DB031C55C646D54A /* Assets.xcassets */; };
+		26810D96F7CB89E9A89F4350 /* ScreenshotScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = A280909F9201123ACAEA51D0 /* ScreenshotScanner.swift */; };
 		29B7B4F042F11C19B2BF1130 /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B916B9BCC624323DA884381 /* StatsView.swift */; };
 		30D6A90205F56ACAF76A1B83 /* AppearanceSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 418899DEC1D07645C66F5FF7 /* AppearanceSettingsView.swift */; };
 		3E28FF2640325153F6B8E3D9 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = C02C940790647B38FF438E6A /* DesignSystem.swift */; };
@@ -31,6 +32,7 @@
 		9E7A0A0096FB5D8DD72E71F3 /* LiveActivitySettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32F1D7C6ED0F10D9C3CB2FE1 /* LiveActivitySettingsView.swift */; };
 		B8C91A15E54580EF9854589E /* PickupStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E5EC0BBA3B68601FB2CE125 /* PickupStyle.swift */; };
 		BBB16A4A165526212B162640 /* PickupActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C8DC2A6F0C2F960C96367A0 /* PickupActivityAttributes.swift */; };
+		BE6F0B84B34536FFCA6C5C7D /* ScanPickupCodeIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EAF1611CB0F6D00BD3331DE /* ScanPickupCodeIntent.swift */; };
 		C11BB52BFBE076D67E8B633C /* MarkTakenIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4F3351E69932464EBFAA39D /* MarkTakenIntent.swift */; };
 		C1F26FEAA9849C480F165660 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8957B42CA7308BC12BC83ED4 /* RootView.swift */; };
 		D48A27B46D3E39844B8EE9C5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 949C85D1984D23C1DFC9AB33 /* Assets.xcassets */; };
@@ -69,6 +71,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0EAF1611CB0F6D00BD3331DE /* ScanPickupCodeIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanPickupCodeIntent.swift; sourceTree = "<group>"; };
 		0F303B5D48C0FEC7A81FE07A /* BrandAsset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandAsset.swift; sourceTree = "<group>"; };
 		135875F886C4B4E4D867454A /* AllCodesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AllCodesView.swift; sourceTree = "<group>"; };
 		1C99D9E15984CB25E689B52B /* PickupLiveActivityWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupLiveActivityWidget.swift; sourceTree = "<group>"; };
@@ -88,6 +91,7 @@
 		7E5EC0BBA3B68601FB2CE125 /* PickupStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupStyle.swift; sourceTree = "<group>"; };
 		8957B42CA7308BC12BC83ED4 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		949C85D1984D23C1DFC9AB33 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A280909F9201123ACAEA51D0 /* ScreenshotScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotScanner.swift; sourceTree = "<group>"; };
 		A87E381F924767FFA706F26B /* ShortcutSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutSetupView.swift; sourceTree = "<group>"; };
 		B4ED39D53B06E62AF8CFD16B /* AddPickupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddPickupView.swift; sourceTree = "<group>"; };
 		B4F3351E69932464EBFAA39D /* MarkTakenIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkTakenIntent.swift; sourceTree = "<group>"; };
@@ -137,6 +141,8 @@
 				FBCE55EFAFE58C59FAC3000D /* PickupStore.swift */,
 				2C177154019E2B1FD5972397 /* PinPickupCodeIntent.swift */,
 				8957B42CA7308BC12BC83ED4 /* RootView.swift */,
+				0EAF1611CB0F6D00BD3331DE /* ScanPickupCodeIntent.swift */,
+				A280909F9201123ACAEA51D0 /* ScreenshotScanner.swift */,
 				4E82948F1BD82FBFFFDA118B /* SettingsView.swift */,
 				A87E381F924767FFA706F26B /* ShortcutSetupView.swift */,
 				2B916B9BCC624323DA884381 /* StatsView.swift */,
@@ -311,6 +317,8 @@
 				FEEE49BA8987665932E45192 /* PickupStyle.swift in Sources */,
 				F784331E5E06C3A4F54EEB4F /* PinPickupCodeIntent.swift in Sources */,
 				C1F26FEAA9849C480F165660 /* RootView.swift in Sources */,
+				BE6F0B84B34536FFCA6C5C7D /* ScanPickupCodeIntent.swift in Sources */,
+				26810D96F7CB89E9A89F4350 /* ScreenshotScanner.swift in Sources */,
 				FD628DB79D5A8EBA32DC552E /* SettingsView.swift in Sources */,
 				FFD1AF3A14AFC5BF63731EC7 /* ShortcutSetupView.swift in Sources */,
 				29B7B4F042F11C19B2BF1130 /* StatsView.swift in Sources */,
@@ -377,7 +385,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_LANGUAGE = "zh-Hans";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -392,7 +400,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.1;
+				MARKETING_VERSION = 1.2;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -467,7 +475,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_LANGUAGE = "zh-Hans";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -488,7 +496,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.1;
+				MARKETING_VERSION = 1.2;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
