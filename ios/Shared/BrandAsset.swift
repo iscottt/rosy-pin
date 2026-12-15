@@ -25,7 +25,7 @@ enum PickupBrandAsset {
     }
 }
 
-/// 方形品牌块：有图贴图，没图退回暖黄底货车，两种形态圆角一致。
+/// 方形品牌块：有图贴图，认不出品牌就贴纸箱图，两种形态圆角一致。
 /// 灵动岛里也在用它，所以不能依赖 App 目标里的 BrandStyle。
 struct BrandMark: View {
     var carrier: String?
@@ -42,11 +42,13 @@ struct BrandMark: View {
                     .interpolation(.high)
                     .scaledToFill()
             } else {
+                // 认不出品牌：贴纸箱图，深色底和卡片同调子
                 ZStack {
-                    Color(red: 0.86, green: 0.65, blue: 0.28)
-                    Image(systemName: "truck.box.fill")
-                        .font(.system(size: size * 0.46, weight: .semibold))
-                        .foregroundStyle(.white.opacity(0.92))
+                    Color(red: 0.10, green: 0.11, blue: 0.15)
+                    Image("brand-unknown")
+                        .resizable()
+                        .interpolation(.high)
+                        .scaledToFit()
                 }
             }
         }

@@ -107,12 +107,13 @@ struct BrandBadge: View {
                     .resizable()
                     .scaledToFill()
             } else {
-                // 认不出的快递：暖黄底 + 货车图标，和品牌图一个调子
+                // 认不出的快递：深色底贴纸箱图，和品牌图一个调子
                 ZStack {
-                    style.color
-                    Image(systemName: "truck.box.fill")
-                        .font(.system(size: size * 0.5, weight: .semibold))
-                        .foregroundStyle(.white)
+                    Color(red: 0.10, green: 0.11, blue: 0.15)
+                    Image("brand-unknown")
+                        .resizable()
+                        .interpolation(.high)
+                        .scaledToFit()
                 }
             }
         }
