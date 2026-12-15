@@ -106,20 +106,18 @@ struct BrandBadge: View {
                 Image(asset)
                     .resizable()
                     .scaledToFill()
+                    .frame(width: size, height: size)
+                    .clipShape(shape)
+                    .overlay(shape.strokeBorder(.white.opacity(0.14), lineWidth: 0.5))
             } else {
-                // 认不出的快递：深色底贴纸箱图，和品牌图一个调子
-                ZStack {
-                    Color(red: 0.10, green: 0.11, blue: 0.15)
-                    Image("brand-unknown")
-                        .resizable()
-                        .interpolation(.high)
-                        .scaledToFit()
-                }
+                // 认不出的快递：纸箱图裸贴，不铺底色也不描边
+                Image("brand-unknown")
+                    .resizable()
+                    .interpolation(.high)
+                    .scaledToFit()
+                    .frame(width: size, height: size)
             }
         }
-        .frame(width: size, height: size)
-        .clipShape(shape)
-        .overlay(shape.strokeBorder(.white.opacity(0.14), lineWidth: 0.5))
     }
 }
 

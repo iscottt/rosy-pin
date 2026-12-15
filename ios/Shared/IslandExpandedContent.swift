@@ -16,7 +16,7 @@ struct IslandExpandedDetail: View {
             BrandMark(carrier: card.carrier, station: card.station, size: 80)
 
             VStack(alignment: .leading, spacing: 3) {
-                Text(card.title)
+                Text(card.title.isEmpty ? card.carrier : card.title)
                     .font(.system(size: 20, weight: .bold))
                     .foregroundStyle(.white)
                     .lineLimit(1)

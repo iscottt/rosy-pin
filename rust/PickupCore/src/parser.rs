@@ -43,6 +43,8 @@ const BRANDS: &[(&str, &str)] = &[
     ("邮政", "中国邮政"),
     ("EMS", "中国邮政"),
     ("德邦", "德邦快递"),
+    ("兔喜", "兔喜生活"),
+    ("妈妈", "妈妈驿站"),
     ("百世", "百世快递"),
     ("天天", "天天快递"),
     ("宅急送", "宅急送"),
@@ -343,6 +345,89 @@ fn clean_station(line: &str) -> Option<String> {
     Some(body.to_string())
 }
 
+/// 短信/公众号推送常把点名塞在句子中间：
+/// 「【兔喜生活】您有包裹已到达白马尊邸店，取件码为22-4-5109，地址:…」。
+/// 整行既不以「店」收尾，也不含 STATION_MARKS，靠「到达 + 门店形态的短句」捞出来。
+fn inline_station(line: &str) -> Option<String> {
+    const TAILS: &[&str] = &["店", "驿站", "服务点", "快递柜", "智能柜", "柜", "站", "自提点", "超市", "服务中心"];
+    const VERBS: &[&str] = &["已到达", "已送达", "已经到达", "到达", "送达", "已到", "存放于", "存放在", "存放", "位于", "在"];
+
+    // 整句里得有「包裹到了某处」的语义，否则不猜
+    if !contains_any(line, &["到达", "送达", "已到", "存放", "代收", "驿站", "快递柜", "自提", "服务点", "门店", "超市"]) {
+        return None;
+    }
+
+    for seg in split_segments(line) {
+        let mut body = seg.trim();
+        if body.is_empty() {
+            continue;
+        }
+        // 去掉开头的【品牌】标记
+        if body.starts_with('【') {
+            if let Some(end) = body.find('】') {
+                body = body[end + '】'.len_utf8()..].trim();
+            }
+        }
+        // 砍掉「您有包裹已到达」这类叙述，只留点名
+        for verb in VERBS {
+            if let Some(pos) = body.rfind(verb) {
+                let rest = body[pos + verb.len()..].trim();
+                if !rest.is_empty() {
+                    body = rest;
+                    break;
+                }
+            }
+        }
+        let trimmed = body.trim_matches(|c: char| c.is_whitespace() || "，,。;；、|/·:：".contains(c));
+        if trimmed.chars().count() < 2 || trimmed.chars().count() > 20 {
+            continue;
+        }
+        if contains_any(trimmed, STATION_BLOCKLIST) {
+            continue;
+        }
+        if !TAILS.iter().any(|t| trimmed.ends_with(t)) {
+            continue;
+        }
+        let cjk = trimmed.chars().filter(|c| is_cjk(*c)).count();
+        if cjk < 2 {
+            continue;
+        }
+        // 别把「27米」这种地址里的数字串当成点名
+        if trimmed.chars().filter(|c| c.is_ascii_digit()).count() > 6 {
+            continue;
+        }
+        return Some(trimmed.to_string());
+    }
+    None
+}
+
+/// 按标点和「取件码/地址」这类结构性词切句，给 inline_station 用。
+fn split_segments(line: &str) -> Vec<String> {
+    const CUTS: &[char] = &['，', ',', '。', ';', '；', '、', '|', '/', '!', '！', '?', '？', ':', '：'];
+    const CUT_WORDS: &[&str] = &["取件码", "取货码", "提货码", "领取码", "地址", "请于", "营业", "联系"];
+
+    let mut out = Vec::new();
+    let mut cur = String::new();
+    for ch in line.chars() {
+        if CUTS.contains(&ch) {
+            out.push(std::mem::take(&mut cur));
+            continue;
+        }
+        cur.push(ch);
+        // 结构性词一出现就断句，词本身不留在段里
+        if let Some(word) = CUT_WORDS.iter().find(|w| cur.ends_with(**w)) {
+            let keep = cur.len() - word.len();
+            let head = cur[..keep].trim().to_string();
+            out.push(head);
+            cur.clear();
+        }
+    }
+    if !cur.trim().is_empty() {
+        out.push(cur);
+    }
+    out
+}
+
 fn is_cjk(c: char) -> bool {
     matches!(c as u32, 0x4E00..=0x9FFF)
 }
@@ -352,6 +437,9 @@ fn match_station(stations: &[(usize, String, f32)], idx: usize, line: &str) -> O
         if let Some(name) = clean_station(line) {
             return Some(name);
         }
+    }
+    if let Some(name) = inline_station(line) {
+        return Some(name);
     }
     let mut best: Option<(&String, f32)> = None;
     for (sidx, name, score) in stations {
@@ -476,6 +564,18 @@ mod tests {
         let report = parse(ocr);
         let codes: Vec<_> = report.codes.iter().map(|c| c.code.as_str()).collect();
         assert_eq!(codes, vec!["27-2-0143", "11-1-0233"], "{:?}", report.codes);
+    }
+
+    /// 短信原文：站点点名在句子中间，品牌在【】里，后面还跟着一长串地址。
+    #[test]
+    fn tuxi_sms_inline_station() {
+        let ocr = "【兔喜生活】您有包裹已到达白马尊邸店，取件码为22-4-5109，地址:墩池路金禹社区附近27米白马尊邸16-1商铺";
+        let report = parse(ocr);
+        assert_eq!(report.codes.len(), 1, "{:?}", report.codes);
+        let c = &report.codes[0];
+        assert_eq!(c.code, "22-4-5109");
+        assert_eq!(c.carrier.as_deref(), Some("兔喜生活"));
+        assert_eq!(c.station.as_deref(), Some("白马尊邸店"), "{:?}", report.stations);
     }
 
     #[test]

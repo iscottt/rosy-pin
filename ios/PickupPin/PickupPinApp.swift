@@ -66,6 +66,24 @@ struct PickupPinApp: App {
 /// `-previewIsland`：拿真岛同一份 `IslandExpandedContent` 画一张等宽预览。
 /// 模拟器里长按灵动岛要看运气，改版式时截这张更省事。
 struct IslandPreviewScreen: View {
+    /// `-previewUnknown` 换成一条认不出品牌的待取件，专门看纸箱兜底图。
+    private var card: PickupCardModel {
+        if ProcessInfo.processInfo.arguments.contains("-previewUnknown") {
+            return PickupCardModel(
+                primaryCode: "13-3-1013",
+                station: "同城急送 · 文一路",
+                carrier: "闪送",
+                totalCount: 4
+            )
+        }
+        return PickupCardModel(
+            primaryCode: "27-2-0143",
+            station: "杭州西湖区文三路 118 号店",
+            carrier: "菜鸟驿站",
+            totalCount: 6
+        )
+    }
+
     var body: some View {
         ZStack(alignment: .top) {
             LinearGradient(
@@ -79,12 +97,7 @@ struct IslandPreviewScreen: View {
             .ignoresSafeArea()
 
             IslandExpandedLayout(
-                card: PickupCardModel(
-                    primaryCode: "27-2-0143",
-                    station: "杭州西湖区文三路 118 号店",
-                    carrier: "菜鸟驿站",
-                    totalCount: 6
-                ),
+                card: card,
                 simulateCameraRow: true
             )
             .frame(width: 362)

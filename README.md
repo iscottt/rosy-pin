@@ -76,6 +76,7 @@ cd ios && xcodegen generate && open PickupPin.xcodeproj
 xcrun simctl launch booted com.rosydawn.pickuppin -demoIngest     # 注入示例 OCR 文本
 xcrun simctl launch booted com.rosydawn.pickuppin -seedClipboard  # 先写剪贴板再自动识别（验证自动链路）
 xcrun simctl launch booted com.rosydawn.pickuppin -seedJunk       # 反向用例：剪贴板是无关文字，应当无反应
+xcrun simctl launch booted com.rosydawn.pickuppin -seedTuxiSms    # 兔喜短信原文（站点点名在句子中间）回归用例
 ```
 
 ## 界面结构
@@ -83,7 +84,7 @@ xcrun simctl launch booted com.rosydawn.pickuppin -seedJunk       # 反向用例
 照 App Store 上的《取件喵》做的三段式外壳，底色与卡片全局液态玻璃：
 
 - **取件码**：自绘大标题行（34pt 标题 + 右侧「+」圆形玻璃按钮）+ 两张**液态玻璃统计卡**（待取 / 本月已取）+「待取件」两列网格 +「所有取件码 ›」小节标题和一串大行卡（左边大号品牌图标、中间取件码 + 快递名、右边驿站 + 待取/已取日期）。识别入口只有右上角那颗「+」，不再有悬浮按钮。
-- **品牌图标**：卡片左上角直接用各家快递/驿站的品牌图标（方形 App 图标观感）：菜鸟速递、顺丰、京东、中通、圆通、申通、韵达、中国邮政、德邦、极兔、百世、丰巢、妈妈驿站，资源在 `Shared/Assets.xcassets/brand-*.imageset`（App 与 Widget 共用，灵动岛里贴的是同一张图）；认不出的快递退回暖黄底 + 货车图标。图标尺寸跟着卡片层级走：待取网格 34pt、列表行 38pt、详情 34pt、大行卡 54pt。
+- **品牌图标**：卡片左上角直接用各家快递/驿站的品牌图标（方形 App 图标观感）：菜鸟速递、顺丰、京东、中通、圆通、申通、韵达、中国邮政、德邦、极兔、百世、丰巢、妈妈驿站，资源在 `Shared/Assets.xcassets/brand-*.imageset`（App 与 Widget 共用，灵动岛里贴的是同一张图）；认不出的快递贴一张纸箱图（`brand-unknown`，透明底），不额外铺底色和描边。图标尺寸跟着卡片层级走：待取网格 34pt、列表行 38pt、详情 34pt、大行卡 54pt。
 - **统计**：本月取件 / 累计取件 / 周均取件 / 最常用快递四格 + 「月度趋势」折线面积图（Swift Charts）。
 - **设置**：自绘 34pt 大标题（和首页同一套间距，不走导航栏大标题）+ 分组卡片 + 彩色图标行，卡片底是 `#1B1D26`；顺序是「快捷指令识别 / 取件提醒」→「外观与显示 / 实时活动（灵动岛）/ 所有取件码」→「推荐给朋友 / 常见问题 / 用户反馈」→「清空所有取件码」→「版本 / 识别内核 / 数据」。
 - **外观与显示**：外观模式（跟随系统 / 浅色 / 深色，Menu 切换，整屏即时生效）、主页颜色（6 套强调色，带动背景光晕）、App 图标（展示当前图标）、语言；下面四个开关——减弱动画（整屏关掉过场动画）、减弱玻璃效果（卡片退成实底）、隐藏统计页（底部只留「取件码 / 设置」两个标签）、简洁模式（隐藏整个标签栏只留取件页，左上角留了齿轮回设置）。

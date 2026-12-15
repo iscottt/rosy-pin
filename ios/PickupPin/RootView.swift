@@ -104,6 +104,10 @@ struct RootView: View {
             请于今日 21:00 前取件
             """
         }
+        // 真实短信原文：品牌在【】里、站点点名在句子中间、后面跟一长串地址
+        if args.contains("-seedTuxiSms") {
+            UIPasteboard.general.string = "【兔喜生活】您有包裹已到达白马尊邸店，取件码为22-4-5109，地址:墩池路金禹社区附近27米白马尊邸16-1商铺"
+        }
         // 反向用例：剪贴板里是无关文字，应该什么都不发生
         if args.contains("-seedJunk") {
             UIPasteboard.general.string = "中午吃什么？楼下那家面馆好像关门了"

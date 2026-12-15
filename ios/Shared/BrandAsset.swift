@@ -25,7 +25,7 @@ enum PickupBrandAsset {
     }
 }
 
-/// 方形品牌块：有图贴图，认不出品牌就贴纸箱图，两种形态圆角一致。
+/// 方形品牌块：品牌图贴满圆角方块；认不出品牌就只贴纸箱图，不铺底色也不描边。
 /// 灵动岛里也在用它，所以不能依赖 App 目标里的 BrandStyle。
 struct BrandMark: View {
     var carrier: String?
@@ -41,23 +41,21 @@ struct BrandMark: View {
                     .resizable()
                     .interpolation(.high)
                     .scaledToFill()
+                    .frame(width: size, height: size)
+                    .clipShape(.rect(cornerRadius: size * 0.26, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: size * 0.26, style: .continuous)
+                            .strokeBorder(.white.opacity(0.14), lineWidth: 0.5)
+                    )
             } else {
-                // 认不出品牌：贴纸箱图，深色底和卡片同调子
-                ZStack {
-                    Color(red: 0.10, green: 0.11, blue: 0.15)
-                    Image("brand-unknown")
-                        .resizable()
-                        .interpolation(.high)
-                        .scaledToFit()
-                }
+                // 认不出品牌：纸箱图自己带阴影，直接浮在卡片上，不要底和边框
+                Image("brand-unknown")
+                    .resizable()
+                    .interpolation(.high)
+                    .scaledToFit()
+                    .frame(width: size, height: size)
             }
         }
-        .frame(width: size, height: size)
-        .clipShape(.rect(cornerRadius: size * 0.26, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: size * 0.26, style: .continuous)
-                .strokeBorder(.white.opacity(0.14), lineWidth: 0.5)
-        )
         .accessibilityHidden(true)
     }
 }
